@@ -13,6 +13,7 @@ Created by: Gustavo Vinicius
 - [DNS](./tutorials/dns.md)
 - [Nmap](./tutorials/NMAP.md)
 - [FTP Server](./tutorials/ftp.md)
+- [Servers](./tutorials/servers)
 - [SSH](./tutorials/ssh.md)
     - [ssh tunnel](./tutorials/ssh_tunnel.md)
 - [Router](./tutorials/router.md)

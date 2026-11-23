@@ -1,5 +1,25 @@
 # Hacking Basic Steps
 
+### User docker cli
+```bash
+# 1. Create a user-defined bridge network with a subnet
+docker network create --subnet=192.168.100.0/24 mynet
+
+# 2. Run the container with a static IP on that network,
+#    and add a host entry so it can reach the local machine
+docker run -it -d --name kali \
+  --network mynet \
+  --ip 192.168.100.50 \
+  --add-host=host.docker.internal:host-gateway \
+  gustavovinicius/devsecops:parrotsec-security
+
+# The local machine will be the server because iptables
+# Build only a container client as follows
+docker exec -it -u 0 kali bash
+
+curl --max-time 2 http://host.docker.internal:80
+```
+
 ### Change MAC Address
 - [nmcli spoof](./nmcli.md)
 - [All Scans](./pentest/all_scans.md)
